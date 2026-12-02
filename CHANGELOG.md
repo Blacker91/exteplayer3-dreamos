@@ -1,5 +1,14 @@
 # Changelog
 
+## exteplayer3 187-dreamos5
+- DreamOS fix (patches/0003): no sound on some DVB-T2 channels from
+  Tvheadend (Prima, Nova). Their main audio is AAC in LATM (MPEG-TS
+  stream_type 0x11). With the short stream analysis of a live input FFmpeg
+  detected the codec of that track and then lost it again (a fault in
+  avformat_find_stream_info, also in FFmpeg 9), so exteplayer3 skipped the
+  track and played only the audio description track (mono, mostly silent).
+  Such a track is now set to AAC LATM, as stream_type 0x11 defines.
+
 ## exteplayer3 187-dreamos4
 - DreamOS fix (patches/0002): Dolby Digital (AC-3/E-AC-3) at a sample rate
   other than 48 kHz, e.g. AC-3 44.1 kHz dubs, is transcoded to AC3 5.1 at
